@@ -27,8 +27,6 @@ One-time, by hand, because the stack cannot grant itself access:
 ```sh
 gcloud projects add-iam-policy-binding PROJECT_ID \
   --member="serviceAccount:EMAIL" --role=roles/owner
-gcloud billing accounts add-iam-policy-binding BILLING_ACCOUNT_ID \
-  --member="serviceAccount:EMAIL" --role=roles/billing.user
 ```
 
-Run the first command once per project.
+Run it once per project. The billing link of each project is not managed here, that would need the Cloud Billing API.
