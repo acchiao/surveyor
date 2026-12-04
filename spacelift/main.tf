@@ -15,6 +15,7 @@ resource "spacelift_stack" "admin" {
   space_id                         = "root"
   manage_state                     = true
   protect_from_deletion            = true
+  enable_local_preview             = true
   enable_well_known_secret_masking = true
 
   opentofu {}
