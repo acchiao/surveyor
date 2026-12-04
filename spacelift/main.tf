@@ -18,5 +18,16 @@ resource "spacelift_stack" "admin" {
   enable_local_preview             = true
   enable_well_known_secret_masking = true
 
-  opentofu {}
+  opentofu {
+    version = "1.13.11"
+  }
+}
+
+resource "spacelift_space" "workloads" {
+  name            = "workloads"
+  description     = "Stacks that manage cloud infrastructure"
+  parent_space_id = "root"
+
+  # Lets stacks here attach policies and contexts defined in root.
+  inherit_entities = true
 }
